@@ -1,0 +1,28 @@
+{
+  "name": "la-porte",
+  "version": "0.4.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev -w @laporte/server",
+    "dev:client": "npm run dev -w @laporte/client",
+    "host:lan": "npm run build && npm run host:lan -w @laporte/server",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:desktop": "playwright test",
+    "build": "npm run typecheck && npm run build -w @laporte/client",
+    "build:desktop-server": "esbuild apps/server/src/server.ts --bundle --platform=node --format=cjs --target=node24 --outfile=apps/desktop/server.cjs",
+    "desktop": "npm run build && npm run build:desktop-server && npm run start -w @laporte/desktop",
+    "dist:win": "npm run build && npm run build:desktop-server && npm run dist:win -w @laporte/desktop"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": { "node": ">=24" }
+}

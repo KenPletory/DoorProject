@@ -46,3 +46,14 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# La Porte workspaces and generated artifacts
+node_modules/
+dist/
+release/
+apps/server/data/
+apps/desktop/server.cjs
+*.log
+apps/client/public/art/
+test-results/
+playwright-report/

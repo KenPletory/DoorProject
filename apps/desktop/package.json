@@ -1,0 +1,26 @@
+{
+  "name": "@laporte/desktop",
+  "version": "0.4.1",
+  "private": true,
+  "description": "La Porte — jeu de soirée",
+  "author": "La Porte",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": { "electron": "45.5.0", "electron-builder": "^26.18.0" },
+  "build": {
+    "appId": "fr.laporte.game",
+    "productName": "La Porte",
+    "directories": { "output": "../../release" },
+    "files": ["main.cjs", "preload.cjs", "package.json"],
+    "extraResources": [{ "from": "../client/dist", "to": "client" }, { "from": "server.cjs", "to": "server.cjs" }],
+    "portable": { "unpackDirName": true },
+    "win": {
+      "target": ["portable"],
+      "signAndEditExecutable": false,
+      "artifactName": "La-Porte-${version}-Windows-${arch}.${ext}"
+    }
+  }
+}
