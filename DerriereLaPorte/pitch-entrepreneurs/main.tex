@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=18mm,headheight=16pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usetikzlibrary{positioning}
+\definecolor{ink}{HTML}{17151F}
+\definecolor{plum}{HTML}{282431}
+\definecolor{rose}{HTML}{F07498}
+\definecolor{lime}{HTML}{BDE86A}
+\definecolor{muted}{HTML}{706C79}
+\definecolor{paper}{HTML}{F7F5F1}
+\definecolor{line}{HTML}{E4E0E7}
+\hypersetup{colorlinks=true,urlcolor=rose,linkcolor=rose}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=5mm,itemsep=3pt,topsep=3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{muted}\textbf{LA PORTE} \quad NOTE DE CONCEPT}
+\rhead{\small\color{muted}CONFIDENTIEL · DOCUMENT DE TRAVAIL}
+\cfoot{\small\color{muted}\thepage\ /\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\eyebrow}[1]{{\small\bfseries\color{rose}\MakeUppercase{#1}}}
+\newcommand{\bigtitle}[1]{{\fontsize{28}{31}\selectfont\bfseries\color{ink}#1}}
+\newcommand{\card}[2]{\begin{tikzpicture}\node[rounded corners=8pt,fill=paper,draw=line,inner sep=11pt,text width=.88\linewidth,align=left]{\textbf{\color{ink}#1}\\[3pt]\small\color{muted}#2};\end{tikzpicture}}
+\newcommand{\pill}[1]{\tikz[baseline=-.5ex]\node[rounded corners=4pt,fill=plum,text=lime,font=\scriptsize\bfseries,inner xsep=6pt,inner ysep=3pt]{#1};}
+\begin{document}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[ink] (current page.north west) rectangle (current page.south east);
+\fill[plum] ([xshift=0mm]current page.north east) ++(-65mm,-40mm) circle (72mm);
+\fill[rose] ([xshift=-26mm,yshift=-57mm]current page.north east) circle (5mm);
+\fill[lime] ([xshift=27mm,yshift=-106mm]current page.north east) circle (2.5mm);
+\draw[line width=2pt,rose] ([xshift=-68mm,yshift=-80mm]current page.north east) arc (90:270:28mm and 34mm);
+\draw[line width=1pt,white!30] ([xshift=-59mm,yshift=-80mm]current page.north east) arc (90:270:20mm and 26mm);
+\fill[lime] ([xshift=-53mm,yshift=-107mm]current page.north east) circle (1.8mm);
+\end{tikzpicture}
+\vspace*{17mm}
+{\color{lime}\small\bfseries NOTE DE CONCEPT \hfill NOVEMBRE 2026}
+\vspace{32mm}
+
+{\fontsize{54}{55}\selectfont\bfseries\color{white}LA\\[-2mm]PORTE}
+\vspace{8mm}
+
+{\fontsize{21}{27}\selectfont\color{white}Un jeu de soirée mobile\\qui fait parler la bande.}
+\vspace{9mm}
+
+{\large\color{white!72}Trois portes. Un motif caché.\\45 secondes pour interroger, déduire et voter.\\Qui connaît vraiment la bande ?}
+\vfill
+
+\begin{tikzpicture}
+\node[rounded corners=8pt,fill=white!8,draw=white!20,inner sep=13pt,text width=100mm,align=left] {
+\color{lime}\small\bfseries L'AMBITION\\[4pt]
+\color{white}\normalsize Un jeu d'intuition sociale : deviner le choix et le motif après un débat chronométré, à plusieurs sur un téléphone.\\[7pt]
+\color{white!60}\small Prototype web jouable · 3 à 10 joueurs · hors ligne
+};
+\end{tikzpicture}
+\vspace{15mm}
+
+{\small\color{white!55}Document de cadrage pour partenaires, opérateurs et entrepreneurs.\\Nom de travail, identité et modèle économique à valider.}
+\newpage
+
+\eyebrow{01 · L'opportunité produit}
+\vspace{2mm}
+\bigtitle{La soirée est là.\\Le jeu doit démarrer tout de suite.}
+\vspace{4mm}
+
+Les jeux d'ambiance gagnent quand les règles tiennent en quelques phrases et que les joueurs se regardent, se taquinent et réagissent ensemble. Sur mobile, la plupart des expériences de groupe demandent soit plusieurs appareils, soit une connexion, soit une prise en main plus longue que l'envie de jouer.
+
+\vspace{2mm}
+\begin{tikzpicture}
+\node[rounded corners=10pt,fill=ink,text=white,inner sep=15pt,text width=.87\linewidth,align=left] {
+{\small\bfseries\color{lime}L'INSIGHT}\\[5pt]
+{\large Le téléphone n'est pas la scène. C'est le maître du jeu qui fait circuler les secrets.}
+};
+\end{tikzpicture}
+
+\vspace{4mm}
+\section*{La proposition}
+\begin{itemize}
+\item \textbf{Un seul téléphone} suffit pour lancer une partie autour d'une table.
+\item \textbf{Trois portes et un motif caché} donnent deux choses à déduire : le choix et la raison.
+\item \textbf{Un débat guidé de 45 secondes} laisse le groupe questionner le joueur avant son vote.
+\item \textbf{Les anecdotes du groupe} deviennent des dossiers attachés à la personne concernée, pour que chacun retrouve ses propres références.
+\end{itemize}
+
+\vspace{3mm}
+\section*{Pour qui ?}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{31mm} X}
+C\oe ur de cible & Groupes d'amis et familles qui se retrouvent chez eux, en vacances ou avant une sortie.\\
+Occasions & Apéritifs, anniversaires, repas, week-ends, trajets où le groupe peut se réunir.\\
+Promesse & « Lancez une partie en moins d'une minute. Tout le monde joue avec le même téléphone. »
+\end{tabularx}
+
+\vspace{5mm}
+\card{Hypothèse à valider}{La combinaison du passage de téléphone, des choix qui révèlent les personnalités et d'une révélation partageable peut donner envie de rejouer et de recommander le jeu. À ce stade, il s'agit d'une thèse produit, pas d'une étude de marché ni d'une traction démontrée.}
+
+\newpage
+\eyebrow{02 · L'expérience de jeu}
+\vspace{2mm}
+\bigtitle{Une boucle courte.\\Un tour où chacun compte.}
+\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm, every node/.style={align=center}]
+\node[rounded corners=8pt,fill=plum,text=white,text width=33mm,minimum height=26mm,inner sep=7pt] (a) {\color{lime}\bfseries 1 · CACHER\\[4pt]\small Le joueur choisit une porte et son motif secret.};
+\node[rounded corners=8pt,fill=plum,text=white,text width=33mm,minimum height=26mm,inner sep=7pt,right=of a] (b) {\color{lime}\bfseries 2 · QUESTIONNER\\[4pt]\small Le groupe découvre la situation et prépare ses questions.};
+\node[rounded corners=8pt,fill=plum,text=white,text width=33mm,minimum height=26mm,inner sep=7pt,right=of b] (c) {\color{lime}\bfseries 3 · DÉBATTRE\\[4pt]\small 45 secondes pour interroger, défendre et contester.};
+\node[rounded corners=8pt,fill=rose,text=ink,text width=33mm,minimum height=26mm,inner sep=7pt,below=7mm of b] (d) {\bfseries 4 · VOTER\\[4pt]\small Chacun verrouille une porte et un motif ; les deux secrets se révèlent.};
+\draw[->,very thick,lime] (a)--(b);\draw[->,very thick,lime] (b)--(c);
+\draw[->,very thick,rose] (c.south) |- (d.east);
+\draw[->,very thick,rose] (d.west) -| (a.south);
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+
+\section*{Règle de score proposée}
+\begin{itemize}
+\item Un point pour chaque bonne serrure : la porte et le motif sont scorés séparément.
+\item Le joueur cible marque un point par juré qui rate les deux : il faut vraiment brouiller les pistes.
+\item Un tour de table fait jouer chaque personne comme joueur cible ; une partie longue permet une seconde boucle.
+\end{itemize}
+
+\vspace{2mm}
+\section*{Les règles de confort sont dans le produit}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{33mm} X}
+Vie privée & Écrans « Passe à… », choix et votes masqués pendant leur saisie.\\
+Rythme & Une consigne à la fois ; le groupe parle pendant que le téléphone passe.\\
+Confort & Le joueur peut remplacer une carte ou passer un défi sans justification.\\
+Accessibilité & Hors ligne, aucun compte requis, commandes lisibles et cibles tactiles larges.
+\end{tabularx}
+
+\vspace{4mm}
+\card{Exemple de manche personnalisée}{Le groupe ajoute pour Allan : « s'est trompé de gare en allant à l'anniversaire de Camille ». À son tour, le dossier ressort : refaire pareil / vérifier deux fois / transformer ça en aventure encore plus folle. Allan choisit une porte et un motif ; les autres le questionnent, puis prédisent sa réaction.}
+
+\newpage
+\eyebrow{03 · Produit et périmètre}
+\vspace{2mm}
+\bigtitle{Commencer simple.\\Élargir avec les joueurs.}
+\vspace{4mm}
+
+\section*{Prototype actuel}
+\begin{itemize}
+\item Application web mobile, sans compte et sans serveur pour la partie locale.
+\item Configuration de 3 à 10 joueurs, prénoms et choix de paquet.
+\item Un avatar illustré par personne et un choix individuel de couleur de tenue.
+\item Trois paquets de départ : Entre amis, Tout public, Piquant (soft).
+\item Un ou deux tours de table, trois portes, motif secret, débat de 45 secondes, double vote et résultat partageable.
+\item Dossiers écrits en une phrase et associés à un joueur ; mini-gage de fin activable par le groupe.
+\item Manifeste d'application web et cache hors ligne lorsque servi en HTTPS.
+\end{itemize}
+
+\vspace{2mm}
+\section*{À construire pour une bêta publique}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{30mm} X}
+Contenu & Éditeur de cartes personnalisées, import/export et paquets modérés par thème.\\
+Polish & Tutoriel intégré, gestion des interruptions, sauvegarde de groupe et accessibilité renforcée.\\
+Partage & Carte résultat verticale et partage explicite ; pas de publication automatique.\\
+Qualité & Tests sur iOS/Android, petits et grands écrans, lisibilité, rythme et parties répétées.
+\end{tabularx}
+
+\vspace{2mm}
+\section*{Extensions après validation}
+\begin{itemize}
+\item \textbf{Qui me connaît ?} : prédire les préférences d'une personne.
+\item \textbf{Le bluffeur} : rôle secret qui reçoit une information différente ; débat et vote.
+\item \textbf{Créateur de manches} : questions et surprises écrites par le groupe.
+\item \textbf{Partie à distance} : seulement si les tests montrent une vraie demande, avec un téléphone par joueur ou salon privé.
+\end{itemize}
+
+\vspace{2mm}
+\card{Choix de développement}{Le pass-the-phone local est le produit c\oe ur. Les fonctions en ligne, les comptes et les mécaniques secondaires ne sont pas nécessaires pour tester la promesse initiale.}
+
+\newpage
+\eyebrow{04 · Modèle et distribution}
+\vspace{2mm}
+\bigtitle{Des pistes à tester,\\pas des revenus promis.}
+\vspace{4mm}
+
+\section*{Monétisation potentielle}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{35mm} X}
+Gratuit + packs & Une expérience de base complète ; packs thématiques payants si les joueurs redemandent du contenu.\\
+Version premium & Achat unique pour débloquer les paquets ou options de personnalisation, si la conversion le justifie.\\
+Éditions partenaires & Paquets co-créés avec marques, créateurs ou événements, à condition qu'ils restent amusants et clairement identifiés.\\
+Création communautaire & Bibliothèque de cartes et partage de paquets après définition d'une modération légère et efficace.
+\end{tabularx}
+
+\vspace{3mm}
+\section*{Canaux de découverte à expérimenter}
+\begin{itemize}
+\item Vidéos courtes de révélations et de réactions, enregistrées et partagées volontairement.
+\item Recommandation dans les groupes : une partie se joue ensemble, le lien d'installation circule après.
+\item Créateurs de contenu : sessions de jeu naturelles, démonstrations de 30 à 60 secondes.
+\item Référencement mobile par les usages « jeu de soirée », « jeu entre amis » et « jeu sans matériel ».
+\end{itemize}
+
+\vspace{3mm}
+\begin{tikzpicture}
+\node[rounded corners=9pt,fill=paper,draw=line,inner sep=12pt,text width=.87\linewidth,align=left] {
+\textbf{Boucle de partage à mesurer}\\[4pt]
+{\small\color{muted}Moment drôle} \(\rightarrow\) {\small\color{muted}carte résultat} \(\rightarrow\) {\small\color{muted}recommandation à une autre bande} \(\rightarrow\) {\small\color{muted}nouvelle partie}
+};
+\end{tikzpicture}
+
+\vspace{3mm}
+\card{Discipline commerciale}{Aucun chiffre de marché, coût d'acquisition, prix ou revenu n'est avancé ici. Ces paramètres devront venir d'entretiens, de tests de prix et de données de rétention, après validation de l'usage.}
+
+\newpage
+\eyebrow{05 · Validation et partenariat}
+\vspace{2mm}
+\bigtitle{Le prochain jalon :\\prouver l'envie de rejouer.}
+\vspace{4mm}
+
+\section*{Plan de validation proposé}
+\begin{enumerate}[leftmargin=7mm,itemsep=5pt]
+\item \textbf{Jouer en observation} avec 8 à 12 groupes variés ; noter les blocages sans guider les joueurs.
+\item \textbf{Mesurer la première session} : lancement jusqu'au premier vote, manches terminées, durée et cartes remplacées.
+\item \textbf{Vérifier le retour} : une seconde partie spontanée, une nouvelle session dans les jours suivants, ou une recommandation à un autre groupe.
+\item \textbf{Tester le contenu et le prix} : comprendre quels paquets sont désirés et si certains joueurs paieraient pour les débloquer.
+\item \textbf{Décider} : ajuster la boucle avant d'investir dans le mode en ligne ou dans une production native.
+\end{enumerate}
+
+\vspace{2mm}
+\section*{Indicateurs à instrumenter après accord des joueurs}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{37mm} X}
+Activation & Part des groupes qui lancent leur première manche après création du groupe.\\
+Engagement & Manches par session, complétion du tour de table et seconde partie.\\
+Contenu & Cartes remplacées, paquets sélectionnés et cartes personnalisées.\\
+Partage & Partages déclenchés volontairement et installations attribuées à un groupe.
+\end{tabularx}
+
+\vspace{4mm}
+\begin{tikzpicture}
+\node[rounded corners=11pt,fill=ink,text=white,inner sep=16pt,text width=.87\linewidth,align=left] {
+{\small\bfseries\color{lime}CE QUE NOUS CHERCHONS}\\[5pt]
+{\large Un partenaire pour mettre le jeu dans les mains de groupes réels, renforcer le contenu et la distribution, puis décider sur des preuves si le projet mérite une bêta plus large.}\\[7pt]
+{\small\color{white!65}Le prototype et cette note posent une base de discussion. Le nom, le positionnement, les droits et le modèle restent à valider avant commercialisation.}
+};
+\end{tikzpicture}
+
+\vfill
+{\scriptsize\color{muted}\textbf{Références de conception :} Squeezie, « Il y a quoi derrière la porte ? » (2024), vidéo et transcription : \href{https://www.youtube.com/watch?v=p9sfxpgRATM}{YouTube}. Le passage de téléphone est un mécanisme établi dans le jeu de soirée \href{https://www.yanstarstudio.com/undercover-how-to-play}{Undercover}. La présente proposition est un concept indépendant, sans affiliation revendiquée.}
+
+\end{document}

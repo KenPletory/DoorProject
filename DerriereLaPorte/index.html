@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="description" content="Un jeu de soirée à partager : choisissez une porte, devinez vos amis et découvrez la surprise.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>La Porte — Jeu de soirée</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="premium.css?v=41">
+</head>
+<body>
+  <main id="app" class="shell">
+    <header class="topbar">
+      <a class="brand" id="homeLink" href="./" aria-label="La Porte, revenir à l’accueil"><span class="brand-mark" aria-hidden="true"><span class="brand-door-frame"><span class="brand-door-opening"></span><span class="brand-door-leaf"><span class="brand-door-panel brand-door-panel-top"></span><span class="brand-door-panel brand-door-panel-bottom"></span><span class="brand-door-handle"></span></span></span></span><span>LA PORTE</span></a>
+      <div class="topbar-right"><span class="offline"><i></i> JEU LOCAL</span><button type="button" class="scores-button" id="scoresButton" aria-haspopup="dialog" aria-label="Afficher le tableau des scores" hidden><span aria-hidden="true">✦</span> Scores</button></div>
+    </header>
+    <section id="screen" class="screen" aria-live="polite"></section>
+    <footer class="footer"><span>Un téléphone. Toute la bande.</span><span>Prototype de jeu · v0.3</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js?v=41"></script>
+</body>
+</html>

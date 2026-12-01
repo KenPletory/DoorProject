@@ -1,0 +1,10 @@
+{
+  "_note": "Suggestion de lumière douce, à créer dans le moteur de l'app (non intégrée au modèle). Non testée dans un moteur réel.",
+  "background": "transparent",
+  "ambient_hemisphere": { "sky": "#FFFFFF", "ground": "#B8B0B8", "intensity": 0.55 },
+  "key":  { "type": "directional", "position": [-1.5, 2.2, 2.5], "color": "#FFF4E8", "intensity": 2.2 },
+  "fill": { "type": "directional", "position": [2.5, 0.8, 1.8],  "color": "#DDE8FF", "intensity": 0.8 },
+  "rim":  { "type": "directional", "position": [0.0, 2.0, -3.0],  "color": "#FFFFFF", "intensity": 0.9 },
+  "model_rotation": "autour de l'axe Y, pivot a l'origine (pieds a Y=0)",
+  "camera": { "fov": 28, "target": [0, 0.85, 0], "distance": 4.6 }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>La Porte — Test personnage 3D</title>
+  <link rel="stylesheet" href="premium.css">
+  <style>
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;padding:22px;background:radial-gradient(ellipse at 50% 35%,#fffdf6 0,#f7f3e9 54%,#eee8dc 100%);color:#211d2a;font-family:Manrope,"Avenir Next",Inter,system-ui,sans-serif}
+    .test-page{width:min(100%,900px);min-height:calc(100vh - 44px);margin:auto;display:flex;flex-direction:column}
+    .test-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .test-nav a{color:#625b64;text-decoration:none;font-size:13px;font-weight:700}
+    .test-brand{color:#211d2a!important;font-size:11px!important;letter-spacing:.16em}
+    .test-heading{padding-top:32px;text-align:center}
+    .test-heading .eyebrow{color:#d44e55;font-size:10px;font-weight:800;letter-spacing:.15em}
+    h1{margin:8px 0 7px;font-size:clamp(30px,6vw,48px);letter-spacing:-.065em;line-height:1.02}
+    .test-heading p{margin:0 auto;max-width:490px;color:#746e76;font-size:14px;line-height:1.6}
+    .model-stage{position:relative;isolation:isolate;display:grid;place-items:center;flex:1;min-height:390px;margin:12px 0 8px;overflow:hidden}
+    .model-stage:before{content:"";position:absolute;z-index:-1;left:50%;bottom:8%;width:min(72vw,500px);height:75px;transform:translateX(-50%);border-radius:50%;background:#95866b;filter:blur(34px);opacity:.16}
+    model-viewer{display:block;width:min(100%,530px);height:min(59vh,610px);min-height:370px;--poster-color:transparent;background:transparent;--progress-bar-color:#e35358;--progress-bar-height:3px;outline:none}
+    .load-message{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 13px;border:1px solid #e8e0d5;border-radius:99px;background:#fffdf8d9;color:#716b73;text-align:center;font-size:11px;box-shadow:0 5px 18px #493b280c;backdrop-filter:blur(8px)}
+    .test-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:8px 0 16px}
+    .test-controls button,.test-controls a{min-height:43px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:1px solid #e5ded4;border-radius:13px;background:#fffdf9;color:#28232c;text-decoration:none;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px #54452d0d;transition:transform .2s}
+    .test-controls button:hover,.test-controls a:hover{transform:translateY(-1px)}
+    .test-note{margin:0 auto 10px;max-width:550px;color:#8a8288;text-align:center;font-size:10px;line-height:1.5}
+    @media(max-width:560px){body{padding:14px}.test-page{min-height:calc(100vh - 28px)}.test-heading{padding-top:24px}.model-stage{min-height:360px;margin:6px 0}.model-stage:before{bottom:5%;height:50px}model-viewer{height:54vh;min-height:340px}.load-message{bottom:8px}.test-note{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){.test-controls button,.test-controls a{transition:none}}
+  </style>
+  <script>
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.meshoptDecoderLocation = 'https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js';
+  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <main class="test-page">
+    <nav class="test-nav" aria-label="Navigation">
+      <a class="test-brand" href="./">LA PORTE</a>
+      <a href="./">← Retour au jeu</a>
+    </nav>
+    <header class="test-heading">
+      <span class="eyebrow">APERÇU TECHNIQUE · TEST LOCAL</span>
+      <h1>Le personnage<br>prend vie.</h1>
+      <p>Glisse sur le modèle pour le faire tourner. Pince ou utilise la molette pour zoomer.</p>
+    </header>
+    <section class="model-stage" aria-label="Aperçu interactif du personnage 3D">
+      <model-viewer id="character" src="./assets/test3d/personnage-test.glb" alt="Personnage 3D test de La Porte" camera-controls touch-action="pan-y" disable-pan interaction-prompt="none" shadow-intensity="0.7" exposure="1" environment-image="neutral" loading="eager"></model-viewer>
+      <span class="load-message" id="loadMessage" role="status">Chargement du modèle 3D…</span>
+    </section>
+    <div class="test-controls">
+      <button type="button" id="recenter">Recentrer la vue</button>
+      <a href="./">Retour au prototype</a>
+    </div>
+    <p class="test-note">Test isolé : ce modèle détaillé est chargé uniquement sur cette page. Il ne remplace pas les personnages PNG du jeu.</p>
+  </main>
+  <script>
+    const viewer = document.querySelector('#character');
+    const message = document.querySelector('#loadMessage');
+    viewer.addEventListener('load', () => { message.textContent = 'Modèle chargé · Fais-le tourner au doigt ou à la souris'; });
+    viewer.addEventListener('error', () => { message.textContent = 'Chargement impossible · Vérifie la connexion au décodeur Meshopt'; });
+    viewer.addEventListener('progress', (event) => {
+      const progress = event.detail.totalProgress;
+      if (progress > 0 && progress < 1) message.textContent = `Chargement du personnage… ${Math.round(progress * 100)} %`;
+    });
+    document.querySelector('#recenter').addEventListener('click', () => viewer.cameraOrbit = 'auto auto auto');
+  </script>
+</body>
+</html>

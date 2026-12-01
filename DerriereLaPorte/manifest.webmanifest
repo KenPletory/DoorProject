@@ -1,0 +1,13 @@
+{
+  "name": "La Porte — jeu de soirée",
+  "short_name": "La Porte",
+  "description": "Un téléphone, toute la bande. Choisissez une porte et devinez vos amis.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15131d",
+  "theme_color": "#15131d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
