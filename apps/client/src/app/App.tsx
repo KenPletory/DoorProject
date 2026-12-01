@@ -4,6 +4,10 @@ import { roomCodeSchema } from '@laporte/contracts';
 import { LocalGame } from '../features/game/LocalGame';
 import { Online } from '../features/online/Online';
 
+const publicServer = import.meta.env.VITE_PUBLIC_SERVER_URL
+  ? new URL(import.meta.env.VITE_PUBLIC_SERVER_URL).origin
+  : '';
+
 export function App() {
   const { t, i18n } = useTranslation();
   const [initialCode, setInitialCode] = useState(() => {
@@ -11,11 +15,14 @@ export function App() {
     return location.protocol !== 'file:' && roomCodeSchema.safeParse(code).success ? code! : '';
   });
   const [page, setPage] = useState<'home' | 'local' | 'online'>(initialCode ? 'online' : 'home');
-  const defaultServer = location.protocol === 'file:' || location.port === '5173' ? 'http://127.0.0.1:3001' : location.origin;
-  const savedServer = window.laPorteDesktop
+  const desktop = !!window.laPorteDesktop;
+  const defaultServer = desktop && publicServer ? publicServer
+    : location.protocol === 'file:' || location.port === '5173' ? 'http://127.0.0.1:3001' : location.origin;
+  const savedServer = desktop
     ? localStorage.getItem('laporte.server.custom')
     : localStorage.getItem('laporte.server');
-  const [endpoint, setEndpoint] = useState(initialCode ? location.origin : savedServer ?? defaultServer);
+  const preferEmbedded = desktop && savedServer === 'desktop';
+  const [endpoint, setEndpoint] = useState(initialCode ? location.origin : preferEmbedded ? defaultServer : savedServer ?? defaultServer);
   const [desktopServer, setDesktopServer] = useState<{
     available: boolean; localUrl: string; lanUrls: string[]; error: string;
   } | null>(null);
@@ -25,7 +32,7 @@ export function App() {
     if (!window.laPorteDesktop) return;
     void window.laPorteDesktop.getServerInfo().then(info => {
       setDesktopServer(info);
-      if (!savedServer && info.available && !initialCode) {
+      if ((preferEmbedded || (!publicServer && !savedServer)) && info.available && !initialCode) {
         setEndpoint(info.localUrl);
         setDraft(info.localUrl);
       }
@@ -40,6 +47,7 @@ export function App() {
     } catch { setInvalid(true); }
   }
   const usingEmbeddedServer = !!desktopServer?.available && endpoint === desktopServer.localUrl;
+  const usingPublicServer = desktop && !!publicServer && endpoint === publicServer;
   const inviteBaseUrls = usingEmbeddedServer && desktopServer.lanUrls.length
     ? desktopServer.lanUrls
     : [endpoint];
@@ -65,7 +73,7 @@ export function App() {
           <div className="hero-doors" aria-hidden="true">{['red', 'bleu', 'green'].map(color => <img key={color} src={`./art/DOOR_${color}.png`} alt="" />)}</div>
           <div className="columns">
             <div><button onClick={() => setPage('local')}>{t('app.local')}</button><p className="muted">{t('app.localHint')}</p></div>
-            <div><button disabled={!!window.laPorteDesktop && desktopServer === null} onClick={() => setPage('online')}>{t('app.online')}</button><p className="muted">{t(window.laPorteDesktop ? 'app.onlineDesktopHint' : 'app.onlineHint')}</p></div>
+            <div><button disabled={desktop && desktopServer === null} onClick={() => setPage('online')}>{t('app.online')}</button><p className="muted">{t(usingPublicServer ? 'app.onlinePublicHint' : desktop ? 'app.onlineDesktopHint' : 'app.onlineHint')}</p></div>
           </div>
         </section>
       </>}
@@ -75,7 +83,11 @@ export function App() {
         onInviteServer={(server, code) => { setInitialCode(code); applyServer(server); }}
         openGuestWindow={usingEmbeddedServer ? window.laPorteDesktop?.openGuestWindow : undefined} serverSettings={
         <div className="online-server">
-          {window.laPorteDesktop && <section className={`server-card ${usingEmbeddedServer ? 'available' : ''}`}>
+          {usingPublicServer && <section className="server-card available">
+            <strong>{t('settings.publicServer')}</strong>
+            <p>{t('settings.publicServerHint')}</p>
+          </section>}
+          {desktop && !usingPublicServer && <section className={`server-card ${usingEmbeddedServer ? 'available' : ''}`}>
             <strong>{t(usingEmbeddedServer ? 'settings.hostingHere' : desktopServer?.available ? 'settings.otherServer' : 'settings.hostingUnavailable')}</strong>
             {usingEmbeddedServer ? <>
               <p>{t('settings.hostingInstructions')}</p>
@@ -91,12 +103,24 @@ export function App() {
           </section>}
           <details className="server-settings">
             <summary>{t('settings.serverDetails')}</summary>
-            <p className="muted">{t(window.laPorteDesktop ? 'settings.desktopServerHint' : 'settings.serverHint')}</p>
+            <p className="muted">{t(usingPublicServer ? 'settings.publicServerSettingsHint' : desktop ? 'settings.desktopServerHint' : 'settings.serverHint')}</p>
             <form onSubmit={e => { e.preventDefault(); applyServer(); }}>
               <label>{t('settings.server')}<input type="url" required value={draft} onChange={e => setDraft(e.target.value)} /></label>
               {invalid && <p role="alert" className="error">{t('settings.invalid')}</p>}
               <button className="secondary">{t('settings.apply')}</button>
             </form>
+            {desktop && publicServer && !usingPublicServer && <button className="secondary" onClick={() => {
+              localStorage.removeItem('laporte.server.custom');
+              setEndpoint(publicServer);
+              setDraft(publicServer);
+              setInvalid(false);
+            }}>{t('settings.usePublicServer')}</button>}
+            {usingPublicServer && desktopServer?.available && <button className="secondary" onClick={() => {
+              applyServer(desktopServer.localUrl);
+              localStorage.setItem('laporte.server.custom', 'desktop');
+            }}>
+              {t('settings.useLocalServer')}
+            </button>}
           </details>
         </div>
       } />}

@@ -11,6 +11,8 @@ const addresses = Object.values(networkInterfaces()).flat().flatMap(info =>
   info?.family === 'IPv4' && !info.internal ? [`http://${info.address}:${port}`] : []
 );
 const origins = (process.env.ALLOWED_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173,null').split(',').map(s => s.trim());
+const publicUrl = process.env.PUBLIC_SERVER_URL || process.env.RENDER_EXTERNAL_URL;
+if (publicUrl) origins.push(new URL(publicUrl).origin);
 if (lan) origins.push('null', ...addresses);
 const clientRoot = resolve('../client/dist');
 const server = await createServer({ database, origins, logger: true, ...(existsSync(clientRoot) ? { clientRoot } : {}) });

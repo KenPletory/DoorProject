@@ -8,6 +8,7 @@
     "localHint": "2–10 players sharing one device. No server needed.",
     "onlineHint": "One device per player. Everyone must connect to the same server.",
     "onlineDesktopHint": "The server starts automatically on this PC. Create a room and share its code.",
+    "onlinePublicHint": "Create a room and share its code, even when your friends are on a different network.",
     "retry": "Retry", "close": "Close", "copied": "Copied!", "copy": "Copy"
   },
   "settings": {
@@ -17,6 +18,10 @@
     "hostingHere": "This PC hosts the server automatically",
     "otherServer": "You're using a different server",
     "useLocalServer": "Return to this PC's server",
+    "publicServer": "Shared online server",
+    "publicServerHint": "Friends can join your room by code from a different network.",
+    "publicServerSettingsHint": "Use the shared server to play remotely. This PC's server is for games on the same network.",
+    "usePublicServer": "Use the shared online server",
     "hostingUnavailable": "The local server is unavailable",
     "hostingInstructions": "To invite a friend on the same Wi-Fi, send them the room invite link. Keep this app open.",
     "noLanAddress": "No Wi-Fi address detected. Make sure this PC is on the same network as your friends.",

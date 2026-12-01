@@ -80,9 +80,7 @@ Le PC qui fait tourner le serveur doit rester allumé. Le joueur qui crée le sa
 
 ### Jouer à distance
 
-Il faut déployer le serveur sur un hébergement commun avec un domaine **HTTPS**, un reverse proxy compatible WebSocket et un stockage persistant pour SQLite. Renseigner l’origine web exacte et `null` (client Windows chargé depuis un fichier) dans `ALLOWED_ORIGINS`. Chaque application Windows doit utiliser cette adresse HTTPS dans ses paramètres.
-
-**Aucun serveur Internet n’est déployé par ce projet.** Une seule instance serveur est prise en charge ; ne pas lancer plusieurs réplicas indépendants.
+Suis le [guide de déploiement sur Render](docs/DEPLOIEMENT.md) pour héberger un serveur commun et compiler le `.exe` avec son adresse HTTPS intégrée. Aucun serveur Internet n’est fourni par défaut.
 
 ## Architecture et périmètre
 

@@ -8,6 +8,7 @@
     "localHint": "De 2 à 10 personnes, un seul appareil. Fonctionne sans serveur.",
     "onlineHint": "Un appareil par joueur. Connectez-vous tous au même serveur.",
     "onlineDesktopHint": "Le serveur démarre automatiquement sur ce PC. Crée un salon puis partage son code.",
+    "onlinePublicHint": "Crée un salon et partage son code, même si tes amis sont sur un autre réseau.",
     "retry": "Réessayer", "close": "Fermer", "copied": "Copié !", "copy": "Copier"
   },
   "settings": {
@@ -17,6 +18,10 @@
     "hostingHere": "Ce PC héberge le serveur automatiquement",
     "otherServer": "Tu utilises un autre serveur",
     "useLocalServer": "Revenir au serveur de ce PC",
+    "publicServer": "Serveur en ligne commun",
+    "publicServerHint": "Tes amis peuvent rejoindre ton salon par code depuis un autre réseau.",
+    "publicServerSettingsHint": "Garde le serveur commun pour jouer à distance. Le serveur de ce PC sert pour les parties sur le même réseau.",
+    "usePublicServer": "Utiliser le serveur en ligne commun",
     "hostingUnavailable": "Le serveur local n’est pas disponible",
     "hostingInstructions": "Pour inviter un ami sur le même Wi-Fi, envoie-lui le lien d’invitation du salon. Garde cette application ouverte.",
     "noLanAddress": "Aucune adresse Wi-Fi détectée. Vérifie que le PC est connecté au même réseau que tes amis.",
