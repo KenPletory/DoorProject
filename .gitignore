@@ -51,8 +51,12 @@ next-env.d.ts
 node_modules/
 dist/
 release/
+/release.zip
 apps/server/data/
 apps/desktop/server.cjs
+apps/android/.gradle/
+apps/android/local.properties
+apps/android/**/build/
 *.log
 apps/client/public/art/
 test-results/

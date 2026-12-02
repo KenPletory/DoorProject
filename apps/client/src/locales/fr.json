@@ -117,6 +117,7 @@
     "INVALID_ACTION": "Cette action n’est pas disponible à cette étape.",
     "FORBIDDEN": "Vous n’avez pas l’autorisation pour cette action.",
     "ROOM_NOT_FOUND": "Salon introuvable ou inaccessible sur ce serveur. Vérifie le code ou colle le lien d’invitation de l’hôte.",
+    "WRONG_SERVER": "Ce lien correspond à un autre serveur. Demande à l’hôte de créer son salon sur le serveur en ligne commun.",
     "ROOM_FULL": "Le salon est complet.", "ALREADY_IN_ROOM": "Quittez votre salon actuel d’abord.",
     "NOT_READY": "Il faut au moins deux joueurs connectés, et tout le monde doit être prêt.",
     "FRIEND_UNAVAILABLE": "Ce code ami est introuvable ou indisponible.",

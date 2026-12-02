@@ -12,6 +12,26 @@ Ouvrir **`release/La-Porte-0.4.1-Windows-x64.exe`** après compilation. C’est 
 
 L’exécutable n’est **pas signé** : Windows peut afficher un avertissement SmartScreen. Il n’est pas publié ni installé automatiquement.
 
+## Application Android
+
+L’APK de test est disponible dans `release/La-Porte-0.4.1-Android.apk`. Transfère-le sur ton téléphone, ouvre le fichier et autorise l’installation depuis la source utilisée si Android le demande.
+
+L’APK contient le jeu local et utilise `https://doorproject.onrender.com` pour le multijoueur, comme l’exécutable Windows « En Ligne ». Dans **Avec mes amis en ligne**, crée un salon ou rejoins-le avec son code. Le mode **Sur cet appareil** fonctionne hors ligne. Cette version est signée avec une clé de développement pour les essais, pas pour le Play Store.
+
+### Régénérer l’APK
+
+Avec Node.js 24, un JDK 17 ou 21 et le SDK Android 36 (Build Tools 36.0.0), configure `JAVA_HOME` et `ANDROID_HOME`. Depuis la racine :
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+.\apps\android\gradlew.bat -p apps\android :app:assembleDebug
+New-Item -ItemType Directory -Force release
+Copy-Item apps\android\app\build\outputs\apk\debug\app-debug.apk release\La-Porte-0.4.1-Android.apk
+```
+
+Le projet Android se trouve dans `apps/android`. Il peut aussi être ouvert dans Android Studio après la compilation du client web.
+
 ## Développement
 
 Prérequis : **Node.js 24 ou supérieur**, npm, Windows x64 pour générer le `.exe`.
@@ -88,4 +108,4 @@ Voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Le prototype historique dans `DerriereLaPorte/` est conservé **sans modification**. Cette nouvelle version constitue une première base fonctionnelle, pas la migration complète de toutes ses animations, cartes, gages, cartes personnalisées et scores cumulés.
 
-L’interface est responsive et utilisable sur navigateur mobile. **Aucun APK, application iOS ou paquet Capacitor n’est généré à ce stade.**
+L’interface est également utilisable sur navigateur mobile. Aucune application iOS n’est générée à ce stade.

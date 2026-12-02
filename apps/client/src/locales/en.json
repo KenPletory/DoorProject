@@ -117,6 +117,7 @@
     "INVALID_ACTION": "That action is not available at this stage.",
     "FORBIDDEN": "You are not allowed to perform this action.",
     "ROOM_NOT_FOUND": "Room not found or unavailable on this server. Check the code or paste the host's invite link.",
+    "WRONG_SERVER": "This link points to a different server. Ask the host to create the room on the shared online server.",
     "ROOM_FULL": "The room is full.", "ALREADY_IN_ROOM": "Leave your current room first.",
     "NOT_READY": "At least two connected players are required, and everyone must be ready.",
     "FRIEND_UNAVAILABLE": "That friend code was not found or is unavailable.",

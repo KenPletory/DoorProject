@@ -8,7 +8,7 @@ import { RoomLobby } from './RoomLobby';
 export function Online({ endpoint, inviteBaseUrls, guestScope, onLeave, initialCode, serverSettings, openGuestWindow, onInviteServer }: {
   endpoint: string; inviteBaseUrls: string[]; guestScope: string; onLeave: () => void; initialCode: string; serverSettings: ReactNode;
   openGuestWindow?: () => Promise<void>;
-  onInviteServer: (server: string, code: string) => void;
+  onInviteServer?: (server: string, code: string) => void;
 }) {
   const { t } = useTranslation();
   const online = useOnline(endpoint, guestScope);
@@ -111,7 +111,8 @@ export function Online({ endpoint, inviteBaseUrls, guestScope, onLeave, initialC
           <form onSubmit={e => submit(e, () => {
             if (!validCode.success) return;
             if (validLink && inviteUrl.origin !== endpoint && !inviteBaseUrls.includes(inviteUrl.origin)) {
-              onInviteServer(inviteUrl.origin, validCode.data);
+              if (onInviteServer) onInviteServer(inviteUrl.origin, validCode.data);
+              else online.setError('WRONG_SERVER');
             } else void online.send('room:join', validCode.data);
           })}>
             <label>{t('rooms.codeOrLink')}<input required autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={2048}

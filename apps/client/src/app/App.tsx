@@ -16,9 +16,10 @@ export function App() {
   });
   const [page, setPage] = useState<'home' | 'local' | 'online'>(initialCode ? 'online' : 'home');
   const desktop = !!window.laPorteDesktop;
+  const android = location.pathname === '/__laporte_android__/index.html';
   const defaultServer = desktop && publicServer ? publicServer
     : location.protocol === 'file:' || location.port === '5173' ? 'http://127.0.0.1:3001' : location.origin;
-  const savedServer = desktop
+  const savedServer = android ? null : desktop
     ? localStorage.getItem('laporte.server.custom')
     : localStorage.getItem('laporte.server');
   const preferEmbedded = desktop && savedServer === 'desktop';
@@ -47,7 +48,7 @@ export function App() {
     } catch { setInvalid(true); }
   }
   const usingEmbeddedServer = !!desktopServer?.available && endpoint === desktopServer.localUrl;
-  const usingPublicServer = desktop && !!publicServer && endpoint === publicServer;
+  const usingPublicServer = android || (desktop && !!publicServer && endpoint === publicServer);
   const inviteBaseUrls = usingEmbeddedServer && desktopServer.lanUrls.length
     ? desktopServer.lanUrls
     : [endpoint];
@@ -80,7 +81,7 @@ export function App() {
       {page === 'local' && <LocalGame onLeave={() => setPage('home')} />}
       {page === 'online' && <Online key={endpoint} endpoint={endpoint} inviteBaseUrls={inviteBaseUrls}
         guestScope={usingEmbeddedServer ? 'desktop' : endpoint} initialCode={initialCode} onLeave={leaveOnline}
-        onInviteServer={(server, code) => { setInitialCode(code); applyServer(server); }}
+        onInviteServer={android ? undefined : (server, code) => { setInitialCode(code); applyServer(server); }}
         openGuestWindow={usingEmbeddedServer ? window.laPorteDesktop?.openGuestWindow : undefined} serverSettings={
         <div className="online-server">
           {usingPublicServer && <section className="server-card available">
@@ -101,7 +102,7 @@ export function App() {
             }}>{t('settings.useLocalServer')}</button>
               : <p>{t('settings.hostingError', { code: desktopServer?.error || 'NETWORK' })}</p>}
           </section>}
-          <details className="server-settings">
+          {!android && <details className="server-settings">
             <summary>{t('settings.serverDetails')}</summary>
             <p className="muted">{t(usingPublicServer ? 'settings.publicServerSettingsHint' : desktop ? 'settings.desktopServerHint' : 'settings.serverHint')}</p>
             <form onSubmit={e => { e.preventDefault(); applyServer(); }}>
@@ -121,7 +122,7 @@ export function App() {
             }}>
               {t('settings.useLocalServer')}
             </button>}
-          </details>
+          </details>}
         </div>
       } />}
     </main>
